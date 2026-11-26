@@ -26,8 +26,7 @@ var Daten = (function () {
    * Profilbilder nur für R5/R4. */
   function aufbereiten(init, stats) {
     var rk = init.rk || {}, en = init.entries || {}, st = stats || {}, av = init.av || {};
-    var summe = { kraft: 0, t1: 0, held: 0, gorilla: 0, gemeldet: 0, mitHeld: 0, mitGorilla: 0,
-      typen: { tank: 0, aircraft: 0, missile: 0, mixed: 0 } };
+    var summe = { kraft: 0, t1: 0, held: 0, gorilla: 0, gemeldet: 0, mitHeld: 0, mitGorilla: 0 };
     var spieler = (init.members || []).map(function (name) {
       var e = en[name], s = st[name] || {}, rang = rk[name] || '';
       var squads = e && Array.isArray(e.squads) ? e.squads.filter(function (q) { return q && q.power; }) : [];
@@ -35,7 +34,6 @@ var Daten = (function () {
         summe.gemeldet++;
         summe.t1 += Number(squads[0].power) || 0;
         squads.forEach(function (q) { summe.kraft += Number(q.power) || 0; });
-        var t = squads[0].type || 'mixed'; summe.typen[t] = (summe.typen[t] || 0) + 1;
       }
       if (e && e.hero) { summe.held += Number(e.hero); summe.mitHeld++; }
       if (e && e.gorilla) { summe.gorilla += Number(e.gorilla); summe.mitGorilla++; }

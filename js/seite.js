@@ -124,14 +124,7 @@
     feld(zahl(sp.filter(function (s) { return s.mentor; }).length), T.zMentoren);
   }
 
-  function typen(sp, su) {
-    var z = su.typen, n = su.gemeldet;
-    var box = $('typen'); box.innerHTML = '';
-    Object.keys(z).sort(function (a, b) { return z[b] - z[a]; }).forEach(function (k) {
-      var r = el('div', 'typ'); r.appendChild(el('span', null, T.typ[k] || k));
-      var sp2 = el('div', 'spur'), i = el('i'); i.style.width = (n ? z[k] / n * 100 : 0) + '%'; i.style.background = FARBE[k];
-      sp2.appendChild(i); r.appendChild(sp2); r.appendChild(el('b', null, (n ? Math.round(z[k] / n * 100) : 0) + ' %')); box.appendChild(r);
-    });
+  function neuKarte(sp) {
     var neu = sp.filter(istNeu), nb = $('neu'); nb.innerHTML = '';
     if (!neu.length) { nb.appendChild(el('div', 'leer', T.neuLeer)); return; }
     var l = el('div', 'neuliste'); neu.forEach(function (s) { l.appendChild(el('span', null, s.name)); }); nb.appendChild(l);
@@ -168,7 +161,7 @@
     if (!DATEN) return;
     var sp = DATEN.spieler;
     var su = DATEN.summe;
-    kennzahlen(sp, su); fuehrung(sp); zahlenKarte(sp, su); typen(sp, su); liste(); rollenZaehlen(sp);
+    kennzahlen(sp, su); fuehrung(sp); zahlenKarte(sp, su); neuKarte(sp); liste(); rollenZaehlen(sp);
     $('stand').textContent = '· ' + T.stand + ' ' + DATEN.geladen.toLocaleString(LANG === 'de' ? 'de-DE' : 'en-GB', { dateStyle: 'short', timeStyle: 'short' });
   }
 
