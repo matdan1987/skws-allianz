@@ -87,7 +87,7 @@ h3.abstand{margin-top:26px}
 .balken i{display:block;height:100%}
 
 /* Truppentypen */
-.typ{display:grid;grid-template-columns:110px 1fr 36px;align-items:center;gap:8px;margin:8px 0;font-size:14px}
+.typ{display:grid;grid-template-columns:110px 1fr 48px;align-items:center;gap:8px;margin:8px 0;font-size:14px}
 .typ .spur{height:10px;border-radius:5px;background:var(--bg2);overflow:hidden}
 .typ .spur i{display:block;height:100%;border-radius:5px}
 .typ b{text-align:right;font-variant-numeric:tabular-nums}

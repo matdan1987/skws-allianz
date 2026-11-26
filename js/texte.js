@@ -5,7 +5,7 @@ var TEXTE = {
     heroKicker: 'Last War: Survival · Allianz',
     heroText: 'Wir spielen gemeinsam, planen Events zusammen und lassen niemanden zurück. Aktiv, international und gut organisiert.',
     heroCta: 'Squad melden', heroCta2: 'Mitglieder ansehen',
-    kMitglieder: 'Mitglieder', kGesamt: 'Gesamt-Kampfkraft', kSchnitt: 'Ø stärkster Squad', kGemeldet: 'Werte gemeldet',
+    kMitglieder: 'Mitglieder', kGesamt: 'Gesamt-Kampfkraft', kSchnitt: 'Ø stärkster Squad', kGemeldet: 'Neu in 14 Tagen',
     ueberTitel: 'Über SKWS',
     ueber: [
       ['Gemeinsam stark', 'Wüstensturm und Schluchtsturm planen wir im Voraus – mit festen Teams, klaren Aufgaben und Taktikplänen für jeden.'],
@@ -34,7 +34,7 @@ var TEXTE = {
     heroKicker: 'Last War: Survival · Alliance',
     heroText: 'We play together, plan events together and leave no one behind. Active, international and well organised.',
     heroCta: 'Report your squads', heroCta2: 'See members',
-    kMitglieder: 'Members', kGesamt: 'Total power', kSchnitt: 'Avg. strongest squad', kGemeldet: 'Values reported',
+    kMitglieder: 'Members', kGesamt: 'Total power', kSchnitt: 'Avg. strongest squad', kGemeldet: 'New in 14 days',
     ueberTitel: 'About SKWS',
     ueber: [
       ['Strong together', 'We plan Desert Storm and Canyon Storm ahead – with fixed teams, clear roles and a tactic plan for everyone.'],

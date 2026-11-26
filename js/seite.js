@@ -47,7 +47,7 @@
     $('kM').textContent = zahl(sp.length);
     $('kG').textContent = mio(su.kraft);
     $('kS').textContent = su.gemeldet ? mio(su.t1 / su.gemeldet) : '–';
-    $('kR').textContent = su.gemeldet + ' / ' + sp.length;
+    $('kR').textContent = '+' + zahl(sp.filter(istNeu).length);
   }
 
   function fuehrung(sp) {
@@ -78,7 +78,7 @@
     Object.keys(z).sort(function (a, b) { return z[b] - z[a]; }).forEach(function (k) {
       var r = el('div', 'typ'); r.appendChild(el('span', null, T.typ[k] || k));
       var sp2 = el('div', 'spur'), i = el('i'); i.style.width = (n ? z[k] / n * 100 : 0) + '%'; i.style.background = FARBE[k];
-      sp2.appendChild(i); r.appendChild(sp2); r.appendChild(el('b', null, z[k])); box.appendChild(r);
+      sp2.appendChild(i); r.appendChild(sp2); r.appendChild(el('b', null, (n ? Math.round(z[k] / n * 100) : 0) + ' %')); box.appendChild(r);
     });
     var neu = sp.filter(istNeu), nb = $('neu'); nb.innerHTML = '';
     if (!neu.length) { nb.appendChild(el('div', 'leer', T.neuLeer)); return; }
