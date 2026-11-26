@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SKWS – Skywalkers · Last War Allianz</title>
-<meta name="description" content="SKWS – Skywalkers: Allianz in Last War: Survival. Führung, Stärke und Mitglieder – live aus unserer Squad-Meldung.">
+<title>SKWS – Skywalkers · Last War Allianz · Server 1858</title>
+<meta name="description" content="SKWS – Skywalkers: zweitstärkste Allianz auf Server 1858 in Last War: Survival. Überwiegend deutschsprachig, international. Wüstensturm, Schluchtsturm, Mentoren, Guides und FAQ.">
 <meta name="theme-color" content="#070b14">
-<meta property="og:title" content="SKWS – Skywalkers">
-<meta property="og:description" content="Allianz in Last War: Survival – aktiv, international, gut organisiert.">
+<meta property="og:title" content="SKWS – Skywalkers · Server 1858">
+<meta property="og:description" content="Zweitstärkste Allianz auf Server 1858 in Last War: Survival – aktiv, international, gut organisiert.">
 <meta property="og:image" content="img/skws-emblem.jpg">
 <link rel="icon" href="img/skws-emblem.jpg">
 <link rel="stylesheet" href="css/stil.css">
@@ -18,11 +18,14 @@
 <nav class="nav">
   <a class="marke" href="#top"><img src="img/skws-emblem.jpg" alt=""><span>SKWS</span></a>
   <div class="links">
-    <a href="#ueber" data-t="navUeber"></a>
-    <a href="#fuehrung" data-t="navFuehrung"></a>
-    <a href="#staerke" data-t="navStaerke"></a>
-    <a href="#mitglieder" data-t="navMitglieder"></a>
-    <a href="#beitreten" class="pill" data-t="navBeitreten"></a>
+    <a href="#ueber" data-t="nav.ueber"></a>
+    <a href="#events" data-t="nav.events"></a>
+    <a href="#struktur" data-t="nav.struktur"></a>
+    <a href="#vorteile" data-t="nav.vorteile"></a>
+    <a href="#guides" data-t="nav.guides"></a>
+    <a href="#faq" data-t="nav.faq"></a>
+    <a href="#mitglieder" data-t="nav.mitglieder"></a>
+    <a href="#beitreten" class="pill" data-t="nav.beitreten"></a>
   </div>
   <button class="sprache" id="sprache" type="button">EN</button>
 </nav>
@@ -32,33 +35,54 @@
   <div class="kicker" data-t="heroKicker"></div>
   <h1>SKWS <span>– Skywalkers</span></h1>
   <p data-t="heroText"></p>
+  <div class="badges" id="badges"></div>
   <div class="ctas">
-    <a class="btn primaer squadlink" data-t="heroCta"></a>
-    <a class="btn" href="#mitglieder" data-t="heroCta2"></a>
+    <a class="btn primaer" href="#beitreten" data-t="heroCta"></a>
+    <a class="btn discord discordlink"></a>
   </div>
-  <div class="kennzahlen" id="kennzahlen">
+  <div class="kennzahlen">
     <div><b id="kM">–</b><span data-t="kMitglieder"></span></div>
     <div><b id="kG">–</b><span data-t="kGesamt"></span></div>
     <div><b id="kS">–</b><span data-t="kSchnitt"></span></div>
-    <div><b id="kR">–</b><span data-t="kGemeldet"></span></div>
+    <div><b id="kR">–</b><span data-t="kNeu"></span></div>
   </div>
-  <div class="status" id="status" data-t="laedt"></div>
+  <div class="status" id="status"></div>
 </header>
 
 <main>
   <section id="ueber">
     <h2 data-t="ueberTitel"></h2>
-    <div class="raster4" id="ueberKarten"></div>
+    <div class="ueber">
+      <div class="ueber-text" id="ueberText"></div>
+      <div class="fakten" id="fakten"></div>
+    </div>
   </section>
 
-  <section id="fuehrung">
-    <h2 data-t="fuehrungTitel"></h2>
+  <section id="events">
+    <h2 data-t="eventsTitel"></h2>
+    <p class="sub" data-t="eventsSub"></p>
+    <div class="zwei" id="eventKarten"></div>
+    <h3 class="zwischen" data-t="planTitel"></h3>
+    <ol class="ablauf" id="ablauf"></ol>
+  </section>
+
+  <section id="struktur">
+    <h2 data-t="strukturTitel"></h2>
+    <p class="sub" data-t="strukturSub"></p>
+    <div class="rollen" id="rollen"></div>
+    <h3 class="zwischen" data-t="fuehrungTitel"></h3>
     <p class="sub" data-t="fuehrungSub"></p>
     <div class="fuehrung" id="fuehrungListe"></div>
   </section>
 
+  <section id="vorteile">
+    <h2 data-t="vorteileTitel"></h2>
+    <div class="raster4" id="vorteilKarten"></div>
+  </section>
+
   <section id="staerke">
     <h2 data-t="staerkeTitel"></h2>
+    <p class="sub" data-t="staerkeSub"></p>
     <div class="zwei">
       <div class="karte"><h3 data-t="zahlenTitel"></h3><div class="zahlen" id="zahlen"></div></div>
       <div class="karte"><h3 data-t="typen"></h3><div id="typen"></div>
@@ -66,8 +90,30 @@
     </div>
   </section>
 
+  <section id="guides">
+    <h2 data-t="guidesTitel"></h2>
+    <p class="sub" data-t="guidesSub"></p>
+    <div class="guides" id="guideListe"></div>
+  </section>
+
+  <section id="spass">
+    <h2 data-t="spassTitel"></h2>
+    <p class="sub" data-t="spassSub"></p>
+    <div class="raster4" id="spassKarten"></div>
+    <div class="ruf karte">
+      <h3 data-t="rufTitel"></h3>
+      <div class="ruftext" id="ruftext">…</div>
+      <button class="btn" id="rufKnopf" type="button" data-t="rufKnopf"></button>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2 data-t="faqTitel"></h2>
+    <div class="faq" id="faqListe"></div>
+  </section>
+
   <section id="mitglieder">
-    <h2 data-t="mitgliederTitel"> </h2>
+    <h2 data-t="mitgliederTitel"></h2>
     <div class="werkzeug">
       <input id="suche" type="search" autocomplete="off">
       <select id="sort">
@@ -87,13 +133,18 @@
   <section id="beitreten" class="beitreten">
     <h2 data-t="beitretenTitel"></h2>
     <p data-t="beitretenText"></p>
-    <a class="btn primaer squadlink" data-t="beitretenCta"></a>
+    <ol class="schritte" id="schritte"></ol>
+    <div class="ctas">
+      <a class="btn discord discordlink"></a>
+      <a class="btn primaer squadlink" data-t="squadCta"></a>
+    </div>
   </section>
 </main>
 
 <footer>
   <img src="img/skws-logo.jpg" alt="SKWS – Skywalkers" class="logo">
-  <p><span data-t="fuss"></span> <span id="stand"></span></p>
+  <p>SKWS – Skywalkers · Server #1858 · Last War: Survival</p>
+  <p class="klein"><span data-t="fuss"></span> <span id="stand"></span></p>
 </footer>
 
 <script src="js/texte.js"></script>

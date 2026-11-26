@@ -12,15 +12,67 @@
   function zahl(n, st) { return n.toLocaleString(LANG === 'de' ? 'de-DE' : 'en-GB', { minimumFractionDigits: st || 0, maximumFractionDigits: st || 0 }); }
   function mio(n) { return n >= 1000 ? zahl(n / 1000, 2) + ' ' + T.mrd : zahl(n, n >= 100 ? 0 : 1) + ' ' + T.mio; }
 
-  /* ---------- Texte ---------- */
+  /* ---------- Texte & feste Inhalte ---------- */
+  function wert(pfad) { return pfad.split('.').reduce(function (o, k) { return o && o[k]; }, T); }
+  function leeren(id) { var e = $(id); e.innerHTML = ''; return e; }
+
   function texteSetzen() {
     document.documentElement.lang = LANG;
-    document.querySelectorAll('[data-t]').forEach(function (e) { var v = T[e.getAttribute('data-t')]; if (typeof v === 'string') e.textContent = v; });
-    document.querySelectorAll('.squadlink').forEach(function (a) { a.href = SQUAD_SEITE; });
+    document.querySelectorAll('[data-t]').forEach(function (e) { var v = wert(e.getAttribute('data-t')); if (typeof v === 'string') e.textContent = v; });
+    document.querySelectorAll('.squadlink').forEach(function (a) { a.href = SQUAD_SEITE; a.target = '_blank'; a.rel = 'noopener'; });
+    document.querySelectorAll('.discordlink').forEach(function (a) {
+      if (DISCORD) { a.href = DISCORD; a.target = '_blank'; a.rel = 'noopener'; a.textContent = T.discordCta; a.classList.remove('aus'); }
+      else { a.removeAttribute('href'); a.textContent = T.discordBald; a.classList.add('aus'); }
+    });
     $('suche').placeholder = T.suche;
     $('sprache').textContent = LANG === 'de' ? 'EN' : 'DE';
-    var u = $('ueberKarten'); u.innerHTML = '';
-    T.ueber.forEach(function (p) { var k = el('div', 'karte'); k.appendChild(el('b', null, p[0])); k.appendChild(el('p', null, p[1])); u.appendChild(k); });
+
+    var b = leeren('badges'); T.badges.forEach(function (x) { b.appendChild(el('span', null, x)); });
+    var u = leeren('ueberText'); T.ueberText.forEach(function (x) { u.appendChild(el('p', null, x)); });
+    var f = leeren('fakten'); T.fakten.forEach(function (x) { var d = el('div'); d.appendChild(el('b', null, x[0])); d.appendChild(el('span', null, x[1])); f.appendChild(d); });
+
+    var ev = leeren('eventKarten');
+    T.events.forEach(function (x) { var k = el('div', 'karte event'); k.appendChild(el('div', 'icon', x.icon)); k.appendChild(el('h3', null, x.titel)); k.appendChild(el('p', null, x.text)); ev.appendChild(k); });
+    var ab = leeren('ablauf');
+    T.plan.forEach(function (x) { var li = el('li'); li.appendChild(el('b', null, x[0])); li.appendChild(el('span', null, x[1])); ab.appendChild(li); });
+
+    var ro = leeren('rollen');
+    T.rollen.forEach(function (x, i) {
+      var k = el('div', 'rolle r' + i); var kopf = el('div', 'kopf');
+      kopf.appendChild(el('b', null, x[0])); kopf.appendChild(el('span', 'anzahl', '')); k.appendChild(kopf);
+      k.appendChild(el('div', 'was', x[1])); k.appendChild(el('p', null, x[2])); ro.appendChild(k);
+    });
+
+    var vo = leeren('vorteilKarten');
+    T.vorteile.forEach(function (x) { var k = el('div', 'karte'); k.appendChild(el('div', 'icon', x[0])); k.appendChild(el('b', null, x[1])); k.appendChild(el('p', null, x[2])); vo.appendChild(k); });
+
+    var gu = leeren('guideListe');
+    T.guides.forEach(function (x, i) {
+      var d = el('details', 'guide'); if (i === 0) d.open = true;
+      d.appendChild(el('summary', null, x[0]));
+      var ul = el('ul'); x[1].forEach(function (t) { ul.appendChild(el('li', null, t)); }); d.appendChild(ul); gu.appendChild(d);
+    });
+
+    var sp = leeren('spassKarten');
+    T.spass.forEach(function (x) { var k = el('div', 'karte'); k.appendChild(el('div', 'icon', x[0])); k.appendChild(el('b', null, x[1])); k.appendChild(el('p', null, x[2])); sp.appendChild(k); });
+    schlachtruf();
+
+    var fq = leeren('faqListe');
+    T.faq.forEach(function (x) { var d = el('details'); d.appendChild(el('summary', null, x[0])); d.appendChild(el('p', null, x[1])); fq.appendChild(d); });
+
+    var sc = leeren('schritte'); T.schritte.forEach(function (x) { sc.appendChild(el('li', null, x)); });
+  }
+
+  function schlachtruf() {
+    var alt = $('ruftext').textContent, neu;
+    do { neu = T.rufe[Math.floor(Math.random() * T.rufe.length)]; } while (T.rufe.length > 1 && alt.indexOf(neu) !== -1);
+    $('ruftext').textContent = LANG === 'de' ? '„' + neu + '“' : '“' + neu + '”';
+  }
+
+  function rollenZaehlen(sp) {
+    var n = [sp.filter(function (s) { return s.rang === 'R5'; }).length, sp.filter(function (s) { return s.rang === 'R4'; }).length,
+      sp.filter(function (s) { return s.mentor; }).length, sp.length];
+    document.querySelectorAll('#rollen .anzahl').forEach(function (e, i) { e.textContent = n[i] != null ? zahl(n[i]) : ''; });
   }
 
   /* ---------- Hilfen ---------- */
@@ -116,7 +168,7 @@
     if (!DATEN) return;
     var sp = DATEN.spieler;
     var su = DATEN.summe;
-    kennzahlen(sp, su); fuehrung(sp); zahlenKarte(sp, su); typen(sp, su); liste();
+    kennzahlen(sp, su); fuehrung(sp); zahlenKarte(sp, su); typen(sp, su); liste(); rollenZaehlen(sp);
     $('stand').textContent = '· ' + T.stand + ' ' + DATEN.geladen.toLocaleString(LANG === 'de' ? 'de-DE' : 'en-GB', { dateStyle: 'short', timeStyle: 'short' });
   }
 
@@ -133,6 +185,7 @@
     try { localStorage.setItem('skws_sprache', LANG); } catch (e) {}
     texteSetzen(); if (DATEN) allesZeichnen(); else $('status').textContent = T.laedt; avatareEinsetzen();
   });
+  $('rufKnopf').addEventListener('click', schlachtruf);
   $('suche').addEventListener('input', function () { if (DATEN) { liste(); avatareEinsetzen(); } });
   $('sort').addEventListener('change', function () { if (DATEN) { liste(); avatareEinsetzen(); } });
   $('filter').addEventListener('click', function (e) {
@@ -143,7 +196,7 @@
   });
 
   /* ---------- Start ---------- */
-  texteSetzen();
+  texteSetzen(); $('status').textContent = T.laedt;
   Daten.laden().then(function (d) {
     DATEN = d; IMPORT = importDatum(d.spieler);
     $('status').textContent = ''; allesZeichnen();

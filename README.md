@@ -1,6 +1,6 @@
 # SKWS – Skywalkers · Allianz-Webseite
 
-Öffentliche Webseite der Last-War-Allianz SKWS – Skywalkers: Über uns, Führung (R5/R4), Stärke der Allianz (nur Summen und Durchschnitte, Truppentypen, neue Mitglieder), durchsuchbare Mitgliederliste und Beitreten.
+Öffentliche Webseite der Last-War-Allianz SKWS – Skywalkers (Server #1858): Über uns, Wüstensturm & Schluchtsturm mit unserem Planungsablauf, Struktur und Führung, Vorteile, Allianz-Stärke (live, nur Summen), Tipps & Guides, Bienchen/Teufelchen & Schlachtruf-Generator, FAQ, Mitgliederliste und Beitreten – auf Deutsch und Englisch.
 
 - Seite: https://matdan1987.github.io/skws-allianz/
 - Squad-Meldung (Datenquelle): https://matdan1987.github.io/skws-squads/
@@ -18,7 +18,7 @@ Die Seite holt ihre Daten live aus dem Supabase-Projekt der Squad-Meldung (`matd
 
 - `index.html` – Seitengerüst
 - `css/stil.css` – Gestaltung (gleiche Farben wie die Squad-Meldung)
-- `js/texte.js` – alle Texte auf Deutsch und Englisch (hier „Über uns“ usw. anpassen)
+- `js/texte.js` – alle Texte auf Deutsch und Englisch, dazu Server-Nummer und **Discord-Link** (`DISCORD = '…'`) ganz oben
 - `js/daten.js` – Lesezugriff auf die Squad-Meldung
 - `js/seite.js` – Darstellung, Suche, Filter, Sortierung
 - `img/` – Emblem und Logo
