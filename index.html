@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SKWS – Skywalkers · Last War Allianz</title>
+<meta name="description" content="SKWS – Skywalkers: Allianz in Last War: Survival. Führung, Stärke und Mitglieder – live aus unserer Squad-Meldung.">
+<meta name="theme-color" content="#070b14">
+<meta property="og:title" content="SKWS – Skywalkers">
+<meta property="og:description" content="Allianz in Last War: Survival – aktiv, international, gut organisiert.">
+<meta property="og:image" content="img/skws-emblem.jpg">
+<link rel="icon" href="img/skws-emblem.jpg">
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+<div class="sterne" aria-hidden="true"></div>
+
+<nav class="nav">
+  <a class="marke" href="#top"><img src="img/skws-emblem.jpg" alt=""><span>SKWS</span></a>
+  <div class="links">
+    <a href="#ueber" data-t="navUeber"></a>
+    <a href="#fuehrung" data-t="navFuehrung"></a>
+    <a href="#staerke" data-t="navStaerke"></a>
+    <a href="#mitglieder" data-t="navMitglieder"></a>
+    <a href="#beitreten" class="pill" data-t="navBeitreten"></a>
+  </div>
+  <button class="sprache" id="sprache" type="button">EN</button>
+</nav>
+
+<header class="hero" id="top">
+  <img class="emblem" src="img/skws-emblem.jpg" alt="SKWS Emblem">
+  <div class="kicker" data-t="heroKicker"></div>
+  <h1>SKWS <span>– Skywalkers</span></h1>
+  <p data-t="heroText"></p>
+  <div class="ctas">
+    <a class="btn primaer squadlink" data-t="heroCta"></a>
+    <a class="btn" href="#mitglieder" data-t="heroCta2"></a>
+  </div>
+  <div class="kennzahlen" id="kennzahlen">
+    <div><b id="kM">–</b><span data-t="kMitglieder"></span></div>
+    <div><b id="kG">–</b><span data-t="kGesamt"></span></div>
+    <div><b id="kS">–</b><span data-t="kSchnitt"></span></div>
+    <div><b id="kR">–</b><span data-t="kGemeldet"></span></div>
+  </div>
+  <div class="status" id="status" data-t="laedt"></div>
+</header>
+
+<main>
+  <section id="ueber">
+    <h2 data-t="ueberTitel"></h2>
+    <div class="raster4" id="ueberKarten"></div>
+  </section>
+
+  <section id="fuehrung">
+    <h2 data-t="fuehrungTitel"></h2>
+    <p class="sub" data-t="fuehrungSub"></p>
+    <div class="fuehrung" id="fuehrungListe"></div>
+  </section>
+
+  <section id="staerke">
+    <h2 data-t="staerkeTitel"></h2>
+    <div class="zwei">
+      <div class="karte"><h3 data-t="zahlenTitel"></h3><div class="zahlen" id="zahlen"></div></div>
+      <div class="karte"><h3 data-t="typen"></h3><div id="typen"></div>
+        <h3 class="abstand" data-t="neuTitel"></h3><div id="neu"></div></div>
+    </div>
+  </section>
+
+  <section id="mitglieder">
+    <h2 data-t="mitgliederTitel"> </h2>
+    <div class="werkzeug">
+      <input id="suche" type="search" autocomplete="off">
+      <select id="sort">
+        <option value="rang" data-t="sortRang"></option>
+        <option value="name" data-t="sortName"></option>
+      </select>
+    </div>
+    <div class="filter" id="filter">
+      <button data-f="alle" class="an" data-t="filterAlle"></button>
+      <button data-f="fuehrung" data-t="filterFuehrung"></button>
+      <button data-f="mentor" data-t="filterMentor"></button>
+      <button data-f="neu" data-t="filterNeu"></button>
+    </div>
+    <div class="liste" id="liste"></div>
+  </section>
+
+  <section id="beitreten" class="beitreten">
+    <h2 data-t="beitretenTitel"></h2>
+    <p data-t="beitretenText"></p>
+    <a class="btn primaer squadlink" data-t="beitretenCta"></a>
+  </section>
+</main>
+
+<footer>
+  <img src="img/skws-logo.jpg" alt="SKWS – Skywalkers" class="logo">
+  <p><span data-t="fuss"></span> <span id="stand"></span></p>
+</footer>
+
+<script src="js/texte.js"></script>
+<script src="js/daten.js"></script>
+<script src="js/seite.js"></script>
+</body>
+</html>
